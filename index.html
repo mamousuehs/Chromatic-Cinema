@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chromatic Cinema - Final Cut</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div id="bg-layer" class="fullscreen-bg">
+    <div class="bg-overlay"></div> 
+  </div>
+
+  <nav class="top-branding">
+    CHROMATIC CINEMA
+    <span class="version">或许这有人</span>
+  </nav>
+
+  <div class="main-stage">
+    
+    <div id="info-display" class="info-header">
+      <h2 id="movie-title">电影色彩指纹</h2>
+      <div class="separator-line"></div>
+      <h3 id="movie-theme">探索光影与现实的边界</h3>
+      <p id="movie-year">1987 — 2016</p>
+    </div>
+
+    <div class="spectrum-strip">
+      
+      <div id="movie-last-emperor" class="movie-segment" 
+           data-bg="./image/modaihuangdi.png"
+           data-title="末代皇帝" 
+           data-theme="皇权的余晖" 
+           data-year="1987">
+        <div class="chart-container"></div>
+      </div>
+
+      <div id="movie-matrix" class="movie-segment" 
+           data-bg="https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?q=80&w=2070&auto=format&fit=crop" 
+           data-title="黑客帝国" 
+           data-theme="数字与真实" 
+           data-year="1999">
+        <div class="chart-container"></div>
+      </div>
+
+      <div id="movie-lalaland" class="movie-segment" 
+           data-bg="https://images.unsplash.com/photo-1518609878373-06d740f60d8b?q=80&w=2070&auto=format&fit=crop" 
+           data-title="爱乐之城" 
+           data-theme="梦想与妥协" 
+           data-year="2016">
+        <div class="chart-container"></div>
+      </div>
+
+    </div>
+  </div>
+
+  <div id="detail-ui" class="detail-overlay hidden">
+    <button id="btn-back" class="close-btn">×</button>
+
+    <div id="history-card" class="history-card hidden">
+      <div class="bookmark-stem"></div>
+      <div class="card-content">
+        <div class="card-img-wrapper">
+          <img id="card-img" src="" alt="Event">
+        </div>
+        <div class="card-text">
+          <span id="card-year" class="card-year">1908</span>
+          <h4 id="card-title" class="card-title">THE CORONATION</h4>
+        </div>
+      </div>
+    </div>
+
+    <div class="saturation-chart-wrapper">
+      <div class="chart-label">REALITY CURVE (SATURATION)</div>
+      <div id="saturation-chart"></div>
+    </div>
+  </div>
+
+  <script type="module" src="main.js"></script>
+</body>
+</html>

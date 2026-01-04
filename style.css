@@ -1,0 +1,318 @@
+:root {
+  --strip-height: 280px; 
+  --anim-speed: 0.6s;
+  --font-main: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --font-serif: 'Georgia', serif; 
+  --theme-gold: #d4af37; /* 皇室金 */
+}
+
+body, html {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  background-color: #000;
+  font-family: var(--font-main);
+  overflow: hidden;
+  color: #fff;
+}
+
+/* --- 背景层 --- */
+.fullscreen-bg {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background-color: #111;
+  background-size: cover;
+  background-position: center;
+  transition: background-image 0.8s ease-in-out;
+  z-index: 0;
+  opacity: 0.3;
+  filter: blur(15px);
+}
+
+/* --- 顶部固定大标题 --- */
+.top-branding {
+  position: absolute;
+  top: 40px;
+  width: 100%;
+  text-align: center;
+  font-weight: 700;
+  letter-spacing: 8px;
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.4);
+  z-index: 50;
+  pointer-events: none;
+  transition: opacity 0.5s;
+}
+.top-branding.hidden { opacity: 0; }
+
+.version {
+  font-size: 9px;
+  padding: 2px 6px;
+  border: 1px solid rgba(255,255,255,0.2);
+  border-radius: 4px;
+  margin-left: 10px;
+  vertical-align: middle;
+  letter-spacing: 1px;
+}
+
+/* --- 主舞台 --- */
+.main-stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+/* --- 动态信息区 --- */
+.info-header {
+  text-align: center;
+  margin-bottom: 50px;
+  height: 100px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  transition: all 0.5s ease;
+}
+
+/* 详情模式下的标题栏 */
+.info-header.mode-detail-header {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%;
+  height: 120px;
+  justify-content: center;
+  margin-bottom: 0;
+  z-index: 50;
+  background: rgba(0,0,0,0.8);
+}
+.info-header.mode-detail-header .separator-line,
+.info-header.mode-detail-header h3,
+.info-header.mode-detail-header p {
+  display: none;
+}
+.info-header.mode-detail-header h2 {
+  font-size: 24px;
+  letter-spacing: 8px;
+}
+
+.info-header h2 {
+  margin: 0; font-weight: 300; font-size: 32px;
+  letter-spacing: 4px; text-transform: uppercase;
+  text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+}
+.separator-line {
+  width: 40px; height: 1px; background: rgba(255,255,255,0.5); margin: 15px 0;
+}
+.info-header h3 {
+  margin: 0; font-family: var(--font-serif);
+  font-weight: 400; font-size: 18px; letter-spacing: 2px;
+  color: rgba(255, 255, 255, 0.9); font-style: italic;
+}
+.info-header p {
+  margin: 8px 0 0; font-size: 10px; color: rgba(255, 255, 255, 0.4); letter-spacing: 2px;
+}
+
+/* --- 光带样式 --- */
+.spectrum-strip {
+  display: flex;
+  width: 90vw;
+  max-width: 1400px;
+  height: var(--strip-height);
+  box-shadow: 0 20px 50px rgba(0,0,0,0.8);
+  animation: breathe 6s infinite ease-in-out;
+  transition: all var(--anim-speed) ease;
+}
+.spectrum-strip.mode-detail {
+  width: 100vw; max-width: none;
+  height: calc(100vh - 120px);
+  margin-top: 120px;
+  animation: none; box-shadow: none;
+}
+
+@keyframes breathe {
+  0%, 100% { opacity: 0.8; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.01); }
+}
+
+.spectrum-strip:hover { animation: none; }
+
+.movie-segment {
+  flex: 1;
+  position: relative;
+  height: 100%;
+  cursor: pointer;
+  border-right: 1px solid rgba(255,255,255,0.05);
+  transition: flex var(--anim-speed) cubic-bezier(0.2, 0, 0, 1),
+              filter var(--anim-speed) ease,
+              opacity var(--anim-speed) ease;
+  overflow: hidden;
+}
+
+.spectrum-strip:hover .movie-segment {
+  filter: blur(8px) grayscale(100%);
+  opacity: 0.3;
+  flex: 1; 
+}
+.spectrum-strip .movie-segment:hover {
+  filter: blur(0) grayscale(0%);
+  opacity: 1;
+  flex: 3;
+  z-index: 20;
+  box-shadow: 0 0 40px rgba(0,0,0,0.5);
+}
+
+.movie-segment.active {
+  flex: 1 0 100% !important;
+  filter: blur(0) grayscale(0%) !important;
+  opacity: 1 !important;
+  cursor: default;
+  z-index: 100;
+}
+.spectrum-strip.mode-detail .movie-segment:not(.active) {
+  flex: 0 0 0; width: 0; border: 0; opacity: 0;
+}
+
+.chart-container { width: 100%; height: 100%; }
+
+/* --- 详情页 UI 层 --- */
+.detail-overlay {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  pointer-events: none;
+  z-index: 200;
+  opacity: 1;
+  transition: opacity 0.5s ease 0.3s;
+}
+.detail-overlay.hidden { opacity: 0; }
+
+.close-btn {
+  position: absolute;
+  top: 35px; right: 40px;
+  background: none;
+  border: 1px solid rgba(255,255,255,0.3);
+  color: #fff;
+  font-size: 30px;
+  width: 50px; height: 50px;
+  border-radius: 50%;
+  cursor: pointer;
+  pointer-events: auto;
+  z-index: 300;
+  transition: all 0.3s;
+}
+.close-btn:hover { background: #fff; color: #000; transform: rotate(90deg); }
+
+/* =========================================================
+   ⚠️ 修改重点：历史事件卡片 (大方块版)
+   ========================================================= */
+.history-card {
+  position: absolute;
+  top: 15%; /* 稍微靠上，给下面留出足够空间 */
+  left: 0;
+  pointer-events: none;
+  z-index: 300;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  
+  /* 默认不可见，轻微下沉 */
+  transform: translate(-50%, 20px); 
+  opacity: 0;
+  
+  /* 简单的淡入淡出，不要复杂的缩放了 */
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+/* 激活状态 */
+.history-card.active {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+.bookmark-stem {
+  width: 2px;
+  height: 60px;
+  background: var(--theme-gold);
+  box-shadow: 0 0 10px var(--theme-gold);
+  margin-bottom: -2px;
+  
+  /* --- 新增/确认 --- */
+  position: relative; /* 允许通过 JS 的 left 或 transform 调整位置 */
+  transition: transform 0.1s ease; /* 让它移动得丝滑一点 */
+}
+.card-content {
+  background: #000; /* 纯黑背景 */
+  border: 2px solid var(--theme-gold); /* 明显的金边 */
+  padding: 0; /* 去掉内边距，让图片撑满上半部分 */
+  text-align: left; /* 文字左对齐 */
+  box-shadow: 0 20px 60px rgba(0,0,0,0.9);
+  
+  /* 【变大】宽度增加到 360px */
+  width: 360px; 
+  display: flex;
+  flex-direction: column;
+}
+
+.card-img-wrapper {
+  width: 100%;
+  /* 【变大】高度设为 200px，长方形 */
+  height: 200px; 
+  border-radius: 0; /* 【变方】去掉圆角 */
+  border-bottom: 1px solid var(--theme-gold);
+  overflow: hidden;
+  margin: 0;
+}
+.card-img-wrapper img { width: 100%; height: 100%; object-fit: cover; }
+
+.card-text {
+  padding: 15px 20px; /* 文字区的内边距 */
+}
+
+.card-year {
+  display: block;
+  font-family: var(--font-serif);
+  font-size: 16px; /* 字体加大 */
+  color: var(--theme-gold);
+  margin-bottom: 5px;
+  font-weight: bold;
+}
+.card-title {
+  margin: 0;
+  font-family: var(--font-main);
+  font-weight: 700; /* 加粗 */
+  font-size: 20px;  /* 标题加大 */
+  letter-spacing: 1px;
+  color: #fff;
+  text-transform: uppercase;
+}
+
+/* --- 底部饱和度曲线 --- */
+.saturation-chart-wrapper {
+  position: absolute;
+  bottom: 0; left: 0;
+  width: 100%;
+  height: 180px;
+  background: linear-gradient(to top, rgba(0,0,0,1), transparent);
+  pointer-events: auto;
+}
+
+.chart-label {
+  position: absolute;
+  top: 30px; left: 40px;
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: #666;
+}
+
+#saturation-chart {
+  width: 100%;
+  height: 100%;
+  display: block; 
+}
